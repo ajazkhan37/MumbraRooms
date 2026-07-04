@@ -1,0 +1,184 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="d-flex">
+  <nav class="border-end bg-white" style="min-width: 240px;">
+    <div class="p-3 border-bottom">
+      <div class="fw-bold">Mumbra Rooms</div>
+      <div class="text-muted small">Agent Console</div>
+    </div>
+
+    <div class="list-group list-group-flush">
+      <a href="{% url 'agent_dashboard' %}" class="list-group-item list-group-item-action">
+        Dashboard
+      </a>
+      <a href="/agent/listings/" class="list-group-item list-group-item-action">
+        My Listings
+      </a>
+      <a href="{% url 'add_listing' %}" class="list-group-item list-group-item-action">
+        Add Listing
+      </a>
+
+      <a href="#" class="list-group-item list-group-item-action disabled" aria-disabled="true">
+        Leads
+      </a>
+      <a href="#" class="list-group-item list-group-item-action disabled" aria-disabled="true">
+        Subscription
+      </a>
+
+      <a href="{% url 'agent_profile' %}" class="list-group-item list-group-item-action active" aria-current="page">
+        My Profile
+      </a>
+
+      <a href="{% url 'logout' %}" class="list-group-item list-group-item-action">
+        Logout
+      </a>
+
+    </div>
+  </nav>
+
+  <main class="flex-fill">
+    <div class="container-fluid px-3 py-4">
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}" role="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+          <h1 class="h3 mb-1">My Profile</h1>
+          <div class="text-muted">Upload/change your agent profile details</div>
+        </div>
+        <a class="btn btn-outline-secondary" href="{% url 'agent_dashboard' %}">Back</a>
+      </div>
+
+
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="row g-4 align-items-start">
+            <div class="col-12 col-md-4">
+              <div class="text-muted small mb-2">Photo preview</div>
+              <div>
+                {% if agent.profile_photo %}
+                  <img id="preview_img" src="{{ agent.profile_photo.url }}" alt="Profile" class="rounded" style="width:160px;height:160px;object-fit:cover;border:1px solid rgba(0,0,0,.08);" />
+                {% else %}
+                  <div id="preview_letter" class="rounded-circle d-flex align-items-center justify-content-center bg-light text-primary fw-bold" style="width:160px;height:160px;border:1px solid rgba(0,0,0,.08);">
+                    {{ agent.full_name|slice:':1'|upper }}
+                  </div>
+                  <img id="preview_img" src="" alt="Profile" style="display:none;width:160px;height:160px;object-fit:cover;border:1px solid rgba(0,0,0,.08);" class="rounded" />
+
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="col-12 col-md-8">
+              <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                {% csrf_token %}
+
+
+
+                {% if form.errors %}
+                  <div class="alert alert-danger" role="alert">
+                    {% for field, errors in form.errors.items %}
+                      {% for err in errors %}
+                        <div>{{ err }}</div>
+                      {% endfor %}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label">Profile photo</label>
+                    <input type="file" name="profile_photo" accept="image/*" id="id_profile_photo" class="form-control" />
+                    <div class="form-text">Only JPG/JPEG/PNG, max 5 MB. Preview updates before saving.</div>
+                    <div class="form-text">To delete photo, use the Delete button.</div>
+                  </div>
+
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Full Name</label>
+                    {{ form.full_name }}
+
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Email</label>
+                    {{ form.email }}
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Mobile Number</label>
+                    {{ form.phone }}
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">WhatsApp Number</label>
+                    {{ form.whatsapp }}
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label">Agency Name</label>
+                    {{ form.agency_name }}
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label">About Me</label>
+                    {{ form.about }}
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label">Experience (Years)</label>
+                    {{ form.experience }}
+                  </div>
+                </div>
+
+                <div class="d-flex gap-2 justify-content-end mt-4">
+                  <button type="submit" name="delete_photo" value="1" class="btn btn-outline-danger">
+                    Delete Photo
+                  </button>
+                  <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </main>
+</div>
+
+<script>
+  const input = document.getElementById('id_profile_photo');
+  const preview = document.getElementById('preview_img');
+  const letter = document.getElementById('preview_letter');
+
+  if (input && preview) {
+    input.addEventListener('change', function () {
+      if (!this.files || !this.files[0]) return;
+      const url = URL.createObjectURL(this.files[0]);
+      preview.src = url;
+      preview.style.display = 'block';
+      if (letter) letter.style.display = 'none';
+    });
+
+  }
+</script>
+
+</body>
+</html>
+

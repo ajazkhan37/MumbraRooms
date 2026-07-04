@@ -1,0 +1,391 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>List Your Property FREE</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand: #2563eb;
+      --brand2: #22c55e;
+      --text: #0f172a;
+      --muted: rgba(15, 23, 42, .65);
+      --card: rgba(255,255,255,.92);
+      --shadow: 0 18px 55px rgba(2,6,23,.12);
+      --radius: 18px;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 400px at 5% 0%, rgba(37,99,235,.12), transparent 50%),
+        radial-gradient(800px 420px at 95% 0%, rgba(34,197,94,.10), transparent 55%),
+        linear-gradient(180deg, rgba(248,250,252,.9), rgba(255,255,255,1));
+      color: var(--text);
+    }
+
+    .seller-hero {
+      padding: 34px 0 10px;
+    }
+
+    .section-title {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .marketing-card {
+      background: linear-gradient(180deg, rgba(37,99,235,.08), rgba(255,255,255,.65));
+      border: 1px solid rgba(37,99,235,.18);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .marketing-card .padded {
+      padding: 26px;
+    }
+
+    .benefit {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-top: 1px dashed rgba(15,23,42,.12);
+    }
+    .benefit:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .benefit .tick {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: rgba(34,197,94,.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #16a34a;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+    .benefit .b-title {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .benefit .b-sub {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .request-card {
+      background: var(--card);
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .request-card .head {
+      padding: 18px 18px 12px;
+      background:
+        radial-gradient(800px 260px at 0% 0%, rgba(37,99,235,.17), transparent 55%),
+        radial-gradient(650px 240px at 90% 0%, rgba(34,197,94,.14), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.95));
+      border-bottom: 1px solid rgba(15,23,42,.07);
+    }
+
+    .request-card .body {
+      padding: 18px;
+    }
+
+    .ui-input {
+      border-radius: 14px;
+      border: 1px solid rgba(15,23,42,.14);
+      background: rgba(255,255,255,.9);
+      box-shadow: none !important;
+    }
+
+    .ui-input:focus {
+      border-color: rgba(37,99,235,.45);
+      box-shadow: 0 0 0 .25rem rgba(37,99,235,.16) !important;
+    }
+
+    .ui-select {
+      border-radius: 14px;
+      border: 1px solid rgba(15,23,42,.14);
+      background: rgba(255,255,255,.9);
+    }
+
+    .pill-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(37,99,235,.35);
+      background: rgba(37,99,235,.08);
+      color: var(--brand);
+      padding: 10px 14px;
+      font-weight: 700;
+    }
+
+    .cta-primary {
+      border-radius: 16px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, var(--brand), #3b82f6);
+      border: 0;
+    }
+
+    .cta-whatsapp {
+      border-radius: 16px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      padding: 12px 16px;
+      border: 0;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+
+    .testimonial {
+      border-radius: 16px;
+      border: 1px solid rgba(15,23,42,.08);
+      background: rgba(255,255,255,.82);
+      padding: 14px 14px;
+    }
+    .testimonial .who {
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .testimonial .quote {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 991.98px) {
+      .seller-hero {
+        padding-top: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container seller-hero">
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" role="alert">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="row g-4 align-items-start">
+
+      <!-- Left marketing (appears after form on mobile) -->
+      <div class="col-12 col-lg-6 order-2 order-lg-1">
+        <div class="marketing-card">
+          <div class="padded">
+            <h1 class="section-title h3 mb-2">List Your Property FREE on Mumbra Rooms</h1>
+            <p class="mb-4" style="color: var(--muted);">
+              Reach verified tenants faster and get direct enquiries—without paying platform listing fees.
+            </p>
+
+            <div class="benefit">
+              <div class="tick">✓</div>
+              <div>
+                <div class="b-title">Free Listing</div>
+                <div class="b-sub">Post once. Get visibility right away.</div>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="tick">✓</div>
+              <div>
+                <div class="b-title">Direct Tenant Enquiries</div>
+                <div class="b-sub">Get inquiries from interested renters.</div>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="tick">✓</div>
+              <div>
+                <div class="b-title">WhatsApp Support</div>
+                <div class="b-sub">Get quick help whenever you need it.</div>
+              </div>
+            </div>
+            <div class="benefit">
+              <div class="tick">✓</div>
+              <div>
+                <div class="b-title">Local Mumbra Reach</div>
+                <div class="b-sub">Designed for the Mumbra community.</div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <div class="testimonial">
+                    <div class="who">Seller</div>
+                    <p class="quote">“Got tenant enquiries within a few days. The process was super simple.”</p>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="testimonial">
+                    <div class="who">Broker</div>
+                    <p class="quote">“Great reach. WhatsApp support helped me resolve listing questions fast.”</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <a class="btn pill-btn" href="{% url 'home' %}">Back to Home</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right request form -->
+      <div class="col-12 col-lg-6 order-1 order-lg-2">
+        <div class="request-card">
+          <div class="head">
+            <div class="d-flex align-items-center justify-content-between">
+              <div>
+                <div class="fw-bold" style="color: rgba(37,99,235,.95);">Post Property FREE</div>
+                <div class="text-muted" style="font-size: 13.5px;">Takes less than 1 minute</div>
+              </div>
+              <div class="text-muted" style="font-size: 13.5px;">No listing fee</div>
+            </div>
+          </div>
+
+          <div class="body">
+
+            <!-- Tabs (visual only; backend unchanged) -->
+            <div class="mb-3">
+              <div class="d-flex gap-2">
+                <div class="nav nav-pills" role="tablist" aria-label="User type">
+                  <button class="nav-link active" type="button" role="tab" aria-selected="true">Owner</button>
+                  <button class="nav-link" type="button" role="tab" aria-selected="false">Broker</button>
+                </div>
+              </div>
+            </div>
+
+            <form method="post" class="row g-3">
+              {% csrf_token %}
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Mobile Number</label>
+                <input
+                  class="form-control ui-input"
+                  type="text"
+                  name="mobile"
+                  required
+                  maxlength="30"
+                  value="{{ request.POST.mobile|default:'' }}"
+                  placeholder="Enter mobile number"
+                />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Your Name</label>
+                <input
+                  class="form-control ui-input"
+                  type="text"
+                  name="name"
+                  required
+                  value="{{ request.POST.name|default:'' }}"
+                  placeholder="Enter name"
+                />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Area</label>
+                <input
+                  class="form-control ui-input"
+                  type="text"
+                  name="area"
+                  required
+                  maxlength="200"
+                  value="{{ request.POST.area|default:'' }}"
+                  placeholder="e.g. Mumbra Devi Colony"
+                />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Property Type</label>
+                <div class="row g-2">
+                  {% for value,label in form_property_type_choices %}
+                    <div class="col-6">
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="radio"
+                          name="property_type"
+                          id="pt_{{ value }}"
+                          value="{{ value }}"
+                          {% if request.POST.property_type == value %}checked{% endif %}
+                          required
+                        />
+                        <label class="form-check-label" for="pt_{{ value }}">{{ label }}</label>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Looking To</label>
+                <div class="row g-2">
+                  {% for value,label in form_looking_to_choices %}
+                    <div class="col-6">
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="radio"
+                          name="looking_to"
+                          id="lt_{{ value }}"
+                          value="{{ value }}"
+                          {% if request.POST.looking_to == value %}checked{% endif %}
+                          required
+                        />
+                        <label class="form-check-label" for="lt_{{ value }}">{{ label }}</label>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Message (optional)</label>
+                <textarea
+                  class="form-control ui-input"
+                  name="message"
+                  rows="4"
+                  placeholder="Add any details you want..."
+                >{{ request.POST.message|default:'' }}</textarea>
+              </div>
+
+              <div class="col-12 d-grid">
+                <button type="submit" class="btn cta-primary">Submit Request</button>
+              </div>
+
+              <div class="col-12 d-grid">
+                <a
+                  class="btn cta-whatsapp"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://wa.me/919321356472"
+                >Post Property via WhatsApp</a>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>
+
+

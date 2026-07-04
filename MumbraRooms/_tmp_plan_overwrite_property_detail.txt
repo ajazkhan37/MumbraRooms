@@ -1,0 +1,8 @@
+Proposed full overwrite of: MumbraRooms/listings/templates/listings/property_detail.html
+Needed because current file is corrupted in WhatsApp href block with malformed template syntax.
+Will replace entire file with a clean working version implementing:
+- Agent card with profile photo default avatar
+- WhatsApp button + Call button + WhatsApp/Call derived from AgentProfile fields (agent.whatsapp, agent.phone)
+- Uses Bootstrap 5 and rounded card styling
+No changes to other existing functionality beyond property detail UI block.
+

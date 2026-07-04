@@ -1,0 +1,11 @@
+Plan: overwrite listings/templates/listings/property_detail.html with a valid Django template.
+Changes required:
+- Remove the invalid Jinja-style urlencode concatenation and any ~ operator.
+- Remove the Call button completely.
+- Build WhatsApp URL using a template variable whatsapp_url (passed from view) OR build message with Django filters.
+
+Implementation approach chosen: pass whatsapp_url context var from listings/views.py.
+Template will render:
+<a class="btn btn-success" target="_blank" rel="noopener" href="{{ whatsapp_url }}">WhatsApp</a>
+and will not render any Call button.
+

@@ -1,0 +1,1 @@
+ User requested to skip property_detail.html fix or allow progress. This file indicates intent but no app changes were applied.

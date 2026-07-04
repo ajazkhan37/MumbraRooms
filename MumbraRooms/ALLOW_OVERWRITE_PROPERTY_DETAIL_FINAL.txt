@@ -1,0 +1,1 @@
+Waiting for user confirmation in allowed format failed. This placeholder records intent only.

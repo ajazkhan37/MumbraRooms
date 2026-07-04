@@ -1,0 +1,492 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mumbra Rooms - Find Your Next Home</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --nav-shadow: 0 12px 35px rgba(2,6,23,.08);
+      --brand: #2563eb;
+      --brand-green: #16a34a;
+      --text: #0f172a;
+      --muted: rgba(15,23,42,.65);
+    }
+
+    /* Premium navbar */
+    .navbar {
+      background: rgba(255,255,255,.78) !important;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 0 rgba(15,23,42,.06);
+    }
+    .navbar.scrolled {
+      box-shadow: var(--nav-shadow);
+      border-bottom: 1px solid rgba(15,23,42,.08);
+    }
+
+    .navbar-brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    .navbar-brand .brand-main {
+      font-weight: 900;
+      letter-spacing: -.02em;
+    }
+    .navbar-brand .brand-tagline {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(15,23,42,.55);
+      margin-top: 1px;
+    }
+
+    .nav-link {
+      font-weight: 700;
+      color: rgba(15,23,42,.72) !important;
+      border-radius: 10px;
+      padding: .55rem .7rem !important;
+      transition: all .15s ease;
+    }
+    .nav-link:hover {
+      background: rgba(37,99,235,.08);
+      color: var(--brand) !important;
+      transform: translateY(-1px);
+    }
+    .nav-link.active {
+      background: rgba(37,99,235,.12);
+      color: var(--brand) !important;
+      box-shadow: inset 0 0 0 1px rgba(37,99,235,.15);
+    }
+
+    .cta-green {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      border: 0;
+      font-weight: 900;
+      letter-spacing: .01em;
+      border-radius: 999px;
+      padding: .45rem .85rem;
+      color: #fff !important;
+      box-shadow: 0 10px 25px rgba(34,197,94,.22);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .cta-green:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 35px rgba(34,197,94,.28);
+      color: #fff !important;
+    }
+
+    .cta-blue {
+      border-radius: 999px;
+      font-weight: 900;
+      letter-spacing: .01em;
+      padding: .45rem .85rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(25,135,84,.18), rgba(13,110,253,.12)),
+                  url('https://images.unsplash.com/photo-1501183638710-841dd1904471?auto=format&fit=crop&w=2000&q=80');
+      background-size: cover;
+      background-position: center;
+      min-height: 540px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(800px 300px at 25% 0%, rgba(255,255,255,.38), transparent 55%);
+      pointer-events: none;
+    }
+    .hero .overlay {
+      background: rgba(255,255,255,.74);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(15,23,42,.08);
+    }
+
+    .hero h1 {
+      letter-spacing: -.03em;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .benefit-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(37,99,235,.2);
+      background: rgba(37,99,235,.1);
+      color: rgba(37,99,235,.95);
+      font-weight: 800;
+    }
+
+    .badge-soft {
+      background: rgba(13,110,253,.12);
+      color: #0d6efd;
+      border: 1px solid rgba(13,110,253,.25);
+    }
+
+    .listing-card {
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .listing-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 45px rgba(2,6,23,.12);
+    }
+
+    .listing-thumb {
+      height: 150px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.25)),
+        url('https://images.unsplash.com/photo-1560185127-6a8c1b8e1f0a?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .section-title {
+      letter-spacing: .2px;
+    }
+
+    .footer {
+      background: #0b1220;
+      color: rgba(255,255,255,.75);
+    }
+    .footer a { color: rgba(255,255,255,.75); text-decoration: none; }
+    .footer a:hover { color: #fff; }
+
+    /* active indicator */
+    .nav-link.active {
+      position: relative;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: -6px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-green));
+      opacity: .95;
+    }
+
+    @media (max-width: 767.98px) {
+      .hero { min-height: 620px; }
+    }
+
+
+    .photo-badge{
+      position:absolute;
+      top:10px;
+      right:10px;
+      background:rgba(0,0,0,.7);
+      color:#fff;
+      padding:4px 10px;
+      border-radius:20px;
+      font-size:12px;
+      z-index:10;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top" id="siteNav">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'home' %}">
+        <span class="brand-main">
+          <span class="text-primary">Mumbra</span> Rooms
+        </span>
+        <span class="brand-tagline">Find Your Perfect Home</span>
+      </a>
+
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto gap-lg-3 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link active fw-semibold" aria-current="page" href="{% url 'home' %}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'properties' %}">Properties</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center gap-2" href="/post-property/">
+              <span class="fw-semibold">Post Property</span>
+              <span class="badge rounded-pill text-bg-light" style="background: rgba(236,72,153,.12); color: #ec4899; border: 1px solid rgba(236,72,153,.35); padding: .35rem .55rem; font-size: .72rem;">FREE</span>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="btn btn-primary btn-sm px-3 cta-blue" href="/login/">Agent Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero / Search -->
+  <header class="hero">
+    <div class="container h-100">
+      <div class="row align-items-center min-vh-100 py-5">
+        <div class="col-lg-6">
+          <div class="overlay rounded-4 p-4 p-md-5 shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+              <span class="badge badge-soft rounded-pill px-3 py-2">Trusted rentals & sales</span>
+              <span class="text-muted small d-none d-sm-inline">Find verified tenants faster in Mumbra</span>
+            </div>
+
+            <h1 class="display-5 fw-bold mb-2">Find your perfect home, faster.</h1>
+            <p class="text-muted mb-4" style="max-width: 54ch;">
+              Search by area and rent range—discover featured and latest listings with a clean, real-estate experience.
+            </p>
+
+            <form class="bg-white border rounded-4 p-3 p-md-4 shadow-sm" action="#" method="get">
+              <div class="row g-2">
+                <div class="col-12">
+                  <label class="form-label small text-muted">Search</label>
+                  <input class="form-control" type="text" placeholder="Search by location, society, or landmark" />
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="form-label small text-muted">Area filter</label>
+                  <select class="form-select" name="area">
+                    <option value="">Select Area</option>
+                    <option>Kausa</option>
+                    <option>Amrut Nagar</option>
+                    <option>Shilphata</option>
+                    <option>Mumbra Devi Colony</option>
+                    <option>Retibunder</option>
+                    <option>Mumbra Station</option>
+
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="form-label small text-muted">Rent filter</label>
+                  <select class="form-select" name="rent">
+                    <option value="">Select Rent Range</option>
+                    <option>₹10,000 - ₹20,000</option>
+                    <option>₹20,000 - ₹35,000</option>
+                    <option>₹35,000 - ₹60,000</option>
+                    <option>₹60,000+</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                    Search Properties
+                  </button>
+                  <div class="text-center small text-muted mt-2">Demo UI—connect to listings later.</div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-6 d-none d-lg-block">
+          <div class="p-4">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="card border-0 shadow-sm" style="border-radius:16px;">
+                  <div class="card-body">
+                    <div class="text-muted small">From</div>
+                    <div class="h4 fw-bold">₹10k</div>
+                    <div class="text-muted small">Monthly</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="card border-0 shadow-sm" style="border-radius:16px;">
+                  <div class="card-body">
+                    <div class="text-muted small">New listings</div>
+                    <div class="h4 fw-bold">Daily</div>
+                    <div class="text-muted small">Fresh updates</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="card border-0 shadow-sm" style="border-radius:16px;">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <div class="text-muted small">Recommended</div>
+                        <div class="h5 fw-bold mb-0">Featured areas for you</div>
+                      </div>
+                      <div class="text-primary fw-bold">Explore</div>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap mt-3">
+                      <span class="badge bg-light text-dark border rounded-pill px-3 py-2">Kausa</span>
+                      <span class="badge bg-light text-dark border rounded-pill px-3 py-2">Amrut Nagar</span>
+                      <span class="badge bg-light text-dark border rounded-pill px-3 py-2">Shilphata</span>
+                      <span class="badge bg-light text-dark border rounded-pill px-3 py-2">Mumbra Devi Colony</span>
+                      <span class="badge bg-light text-dark border rounded-pill px-3 py-2">Retibunder</span>
+                      <span class="badge bg-light text-dark border rounded-pill px-3 py-2">Mumbra Station</span>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-3 text-muted small">Housing.com inspired landing layout with Bootstrap 5 + responsive sections.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Featured listings -->
+  <main class="container py-5">
+    <section id="featured" class="mb-5">
+      <div class="d-flex align-items-end justify-content-between gap-3 mb-3">
+        <div>
+          <h2 class="h4 fw-bold section-title mb-1">Featured listings</h2>
+          <div class="text-muted">Handpicked properties that match your search.</div>
+        </div>
+        <a class="text-decoration-none text-primary fw-semibold" href="#latest">See latest</a>
+      </div>
+
+      <div class="row g-4">
+        {% for l in active_listings %}
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="listing-card bg-white">
+            <div class="listing-thumb position-relative" style="background-image:
+              linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.25)),
+              url('{% if l.image %}{{ l.image.url }}{% else %}https://images.unsplash.com/photo-1560185127-6a8c1b8e1f0a?auto=format&fit=crop&w=1200&q=80{% endif %}');">
+              {% with total_photos=l.additional_images.count|add:1 %}
+                <span class="photo-badge">📷 {{ total_photos }} Photo{{ total_photos|pluralize }}</span>
+              {% endwith %}
+            </div>
+            <div class="p-3">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div class="fw-semibold">{{ l.title }}</div>
+                <span class="badge bg-primary rounded-pill">New</span>
+              </div>
+              <div class="text-muted small mt-1">{{ l.city }}</div>
+              <div class="fw-bold mt-2">₹{{ l.price|floatformat:0 }} / month</div>
+              <div class="text-muted small">Bedrooms: {{ l.bedrooms }} • Bathrooms: {{ l.bathrooms }}</div>
+              <div class="d-flex gap-2 mt-3">
+                <a class="btn btn-outline-primary btn-sm w-100" href="{% url 'property_detail' l.id %}">Details</a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+          <div class="alert alert-light border shadow-sm">No active listings yet.</div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </section>
+
+    <!-- Latest listings -->
+    <section id="latest" class="mb-5">
+      <div class="d-flex align-items-end justify-content-between gap-3 mb-3">
+        <div>
+          <h2 class="h4 fw-bold section-title mb-1">Latest listings</h2>
+          <div class="text-muted">Fresh properties added recently.</div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        {% for i in "1234" %}
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="listing-card bg-white h-100">
+            <div class="listing-thumb" style="background-image:
+              linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.25)),
+              url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80');"></div>
+            <div class="p-3">
+              <div class="fw-semibold">1 RK Studio</div>
+              <div class="text-muted small mt-1">Thane West</div>
+              <div class="d-flex align-items-center justify-content-between mt-2">
+                <div class="fw-bold">₹22,000 / month</div>
+                <span class="text-success fw-semibold">Available</span>
+              </div>
+              <div class="text-muted small mt-2">Near station • Balcony</div>
+                <div class="d-grid mt-3">
+                <a class="btn btn-primary" href="#">Request visit</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <div class="alert alert-light border rounded-4 shadow-sm">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <div class="fw-bold">Want to list properties?</div>
+          <div class="text-muted small">Agents can manage listings and leads from the dashboard.</div>
+        </div>
+        <a class="btn btn-outline-primary" href="/login/">Agent Login</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <div class="fw-bold text-white mb-2">Mumbra Rooms</div>
+          <div class="small">
+            A real-estate inspired platform UI with Bootstrap 5.
+            Connect it to your listings data when ready.
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="fw-semibold text-white mb-2">Explore</div>
+          <div class="small d-flex flex-column gap-2">
+            <a href="#featured">Featured</a>
+            <a href="#latest">Latest</a>
+            <a href="#">Pricing</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="fw-semibold text-white mb-2">Company</div>
+          <div class="small d-flex flex-column gap-2">
+            <a href="#">About</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="fw-semibold text-white mb-2">Agent</div>
+          <div class="small">Sign in to manage listings, leads, and subscriptions.</div>
+          <div class="mt-3">
+            <a class="btn btn-primary" href="/login/">Agent Login</a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-secondary mt-4 mb-4" />
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+        <div>© {% now "Y" %} Mumbra Rooms. All rights reserved.</div>
+        <div class="d-flex gap-3">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
